@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Adaptive Study Planner & Concept Analyzer
 
-## Getting Started
+A non-chatbot, structured learning system that takes in course materials and time constraints, and outputs a prioritized, time-optimized study plan with concept-level guidance.
 
-First, run the development server:
+## Setup
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Add your OpenAI API key
+
+Create a `.env.local` file in the project root (or edit the existing one):
+
+```
+OPENAI_API_KEY=sk-your-key-here
+```
+
+### 3. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Upload** — Drop a PDF of lecture notes, slides, or a syllabus. The system extracts text and uses GPT to identify topics, concepts, and importance scores.
+2. **Configure** — Review extracted topics, adjust your confidence per topic with sliders, pick your exam type, and enter your total available study time.
+3. **Plan** — Get a prioritized study plan with time allocations, a pie chart breakdown, and must-cover vs. optional tags. Optionally upload a problem set for ranked problem analysis.
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js 16** (App Router, Turbopack)
+- **Tailwind CSS v4** + **shadcn/ui**
+- **OpenAI API** (GPT-5.4) for topic extraction and problem analysis
+- **pdf-parse** for PDF text extraction
+- **Recharts** for data visualization
